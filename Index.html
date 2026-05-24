@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Jewel ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --gold:#d8b67d;
+      --rose:#e8c8c0;
+      --silver:#d7d7d7;
+      --cream:#f8f4ef;
+      --white:#ffffff;
+      --soft:#f3eeee;
+      --dark:#4d4340;
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:var(--gold);
+      border-radius:20px;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Playfair Display',serif;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      box-shadow:0 2px 15px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      max-width:1300px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 6%;
+    }
+
+    .logo{
+      font-size:30px;
+      font-family:'Playfair Display',serif;
+      color:var(--gold);
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--dark);
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      width:0;
+      height:2px;
+      background:var(--gold);
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:50px;
+      padding:120px 8% 80px;
+      background:linear-gradient(to bottom right,#fff,#f6efea);
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+      color:#5f4f49;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:35px;
+      color:#6c5f5a;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:linear-gradient(135deg,var(--gold),#f0d8b1);
+      color:white;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:600;
+      box-shadow:var(--shadow);
+      transition:0.4s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:35px;
+      object-fit:cover;
+      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0px)}
+      50%{transform:translateY(-12px)}
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:45px;
+      color:#5f4f49;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#756963;
+    }
+
+    .categories{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:25px;
+    }
+
+    .category-card{
+      background:white;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.4s;
+      text-align:center;
+    }
+
+    .category-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .category-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .category-card h3{
+      padding:18px;
+      font-size:22px;
+      color:#6b5b54;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.4s;
+      position:relative;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .product-card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+    }
+
+    .wishlist{
+      position:absolute;
+      top:18px;
+      right:18px;
+      background:white;
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#d69ba4;
+      font-size:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+      cursor:pointer;
+    }
+
+    .product-content{
+      padding:25px;
+    }
+
+    .product-content h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:var(--gold);
+      font-weight:700;
+      margin:12px 0;
+      font-size:18px;
+    }
+
+    .stars{
+      color:#f4b942;
+      margin-bottom:18px;
+    }
+
+    .small-btn{
+      display:inline-block;
+      padding:12px 25px;
+      border-radius:30px;
+      text-decoration:none;
+      background:#f7ece8;
+      color:#7a6159;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .small-btn:hover{
+      background:var(--gold);
+      color:white;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .about-text h2{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#675a56;
+      margin-bottom:20px;
+    }
+
+    .testimonials{
+      margin-top:60px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .testimonial-card{
+      background:white;
+      border-radius:25px;
+      padding:30px;
+      box-shadow:var(--shadow);
+    }
+
+    .testimonial-card img{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-bottom:15px;
+    }
+
+    .blog-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .blog-card{
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.4s;
+    }
+
+    .blog-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .blog-card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .blog-content{
+      padding:25px;
+    }
+
+    .blog-content h3{
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .contact-box{
+      background:white;
+      border-radius:35px;
+      padding:50px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .contact-box p{
+      margin:15px 0;
+      font-size:18px;
+    }
+
+    .socials{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#f8ece7;
+      color:#7b655d;
+      text-decoration:none;
+      font-size:22px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+      background:var(--gold);
+      color:white;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#fff;
+      color:#8a7b75;
+    }
+
+    @media(max-width:980px){
+      .hero,
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:48px;
+      }
+
+      .nav-links{
+        gap:15px;
+        font-size:14px;
+      }
+    }
+
+    @media(max-width:700px){
+      .navbar{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      .hero{
+        padding-top:170px;
+      }
+
+      .hero-text h1{
+        font-size:40px;
+      }
+
+      .section-title h2,
+      .about-text h2{
+        font-size:35px;
+      }
+
+      .contact-box{
+        padding:30px 20px;
+      }
+    }
+  </style></head>
+<body><header>
+  <div class="navbar">
+    <div class="logo">Aurora Jewel ✨</div><ul class="nav-links">
+  <li><a href="#home">Beranda</a></li>
+  <li><a href="#koleksi">Koleksi</a></li>
+  <li><a href="#tentang">Tentang</a></li>
+  <li><a href="#blog">Blog</a></li>
+  <li><a href="#kontak">Kontak</a></li>
+</ul>
+
+  </div>
+</header><section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Keindahan yang Menyempurnakan Pesonamu ✨</h1>
+    <p>Koleksi perhiasan & aksesoris elegan, kualitas terjamin, untuk setiap momen berharga Anda. Aurora Jewel menghadirkan sentuhan mewah dengan desain feminin, anggun, dan memikat.</p>
+    <a href="#koleksi" class="btn">Lihat Koleksi</a>
+  </div>  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200&auto=format&fit=crop" alt="Model Perhiasan">
+  </div>
+</section><section>
+  <div class="section-title">
+    <h2>Kategori Favorit 💎</h2>
+    <p>Koleksi cantik dan elegan untuk melengkapi penampilan terbaikmu.</p>
+  </div>  <div class="categories"><div class="category-card">
+  <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=900&auto=format&fit=crop" alt="Cincin">
+  <h3>💍 Cincin</h3>
+</div>
+
+<div class="category-card">
+  <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=900&auto=format&fit=crop" alt="Kalung">
+  <h3>📿 Kalung</h3>
+</div>
+
+<div class="category-card">
+  <img src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?q=80&w=900&auto=format&fit=crop" alt="Gelang">
+  <h3>✨ Gelang</h3>
+</div>
+
+<div class="category-card">
+  <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=900&auto=format&fit=crop" alt="Anting">
+  <h3>💎 Anting</h3>
+</div>
+
+<div class="category-card">
+  <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=900&auto=format&fit=crop" alt="Bros">
+  <h3>👑 Bros & Tusuk Konde</h3>
+</div>
+
+<div class="category-card">
+  <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=900&auto=format&fit=crop" alt="Hijab">
+  <h3>🧕 Aksesoris Hijab</h3>
+</div>
+
+  </div>
+</section><section id="koleksi">
+  <div class="section-title">
+    <h2>Koleksi Produk 📿</h2>
+    <p>Desain eksklusif yang mempercantik setiap penampilan Anda.</p>
+  </div>  <div class="products"><div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200&auto=format&fit=crop" alt="Kalung Mutiara">
+  <div class="product-content">
+    <h3>Kalung Mutiara Asli</h3>
+    <div class="price">Rp 450.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1200&auto=format&fit=crop" alt="Cincin Emas">
+  <div class="product-content">
+    <h3>Cincin Emas 24K</h3>
+    <div class="price">Rp 850.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200&auto=format&fit=crop" alt="Gelang">
+  <div class="product-content">
+    <h3>Gelang Perak Ukir</h3>
+    <div class="price">Rp 220.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=1200&auto=format&fit=crop" alt="Anting">
+  <div class="product-content">
+    <h3>Anting Berlian Simulasi</h3>
+    <div class="price">Rp 150.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop" alt="Bros">
+  <div class="product-content">
+    <h3>Bros Mewah Emas</h3>
+    <div class="price">Rp 75.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop" alt="Tusuk Konde">
+  <div class="product-content">
+    <h3>Tusuk Konde Elegan</h3>
+    <div class="price">Rp 60.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+<div class="product-card">
+  <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+  <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop" alt="Hijab">
+  <div class="product-content">
+    <h3>Aksesoris Hijab</h3>
+    <div class="price">Mulai Rp 35.000</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <a href="#" class="small-btn">Lihat Detail</a>
+  </div>
+</div>
+
+  </div>
+</section><section id="tentang">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Tentang Aurora Jewel"><div class="about-text">
+  <h2>Tentang Aurora Jewel ✨</h2>
+  <p>Aurora Jewel adalah destinasi perhiasan terpercaya, menghadirkan koleksi elegan, berkualitas, dan berkelas. Kami percaya perhiasan bukan hanya barang, tapi bagian dari kenangan indah Anda.</p>
+
+  <p>Kami menghadirkan desain feminin yang memancarkan kemewahan lembut dengan sentuhan emas, perak, mutiara, dan aksesoris modern untuk berbagai acara spesial.</p>
+</div>
+
+  </div>  <div class="testimonials"><div class="testimonial-card">
+  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Testimoni">
+  <h3>Rina ✨</h3>
+  <p>"Kalungnya cantik banget dan terlihat mewah saat dipakai ke pesta. Packaging juga elegan!"</p>
+</div>
+
+<div class="testimonial-card">
+  <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Testimoni">
+  <h3>Nadia 💎</h3>
+  <p>"Aku suka desain gelang dan antingnya. Sangat cocok untuk hadiah ulang tahun."</p>
+</div>
+
+<div class="testimonial-card">
+  <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Testimoni">
+  <h3>Tiara 👑</h3>
+  <p>"Aksesoris hijabnya elegan dan nyaman dipakai sehari-hari. Recommended banget!"</p>
+</div>
+
+  </div>
+</section><section id="blog">
+  <div class="section-title">
+    <h2>Blog & Artikel ✨</h2>
+    <p>Tips dan inspirasi seputar perhiasan elegan untuk penampilan terbaikmu.</p>
+  </div>  <div class="blog-grid"><div class="blog-card">
+  <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop" alt="Merawat Emas">
+  <div class="blog-content">
+    <h3>Cara Merawat Emas Agar Tetap Berkilau</h3>
+    <p>Simpan emas di tempat lembut dan hindari parfum langsung agar kilau emas tetap terjaga dan tidak kusam.</p>
+  </div>
+</div>
+
+<div class="blog-card">
+  <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200&auto=format&fit=crop" alt="Pesta">
+  <div class="blog-content">
+    <h3>Pilih Perhiasan untuk Pesta</h3>
+    <p>Gunakan kalung mutiara atau anting elegan untuk memberikan tampilan mewah namun tetap anggun.</p>
+  </div>
+</div>
+
+<div class="blog-card">
+  <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1200&auto=format&fit=crop" alt="Emas Tua dan Muda">
+  <div class="blog-content">
+    <h3>Bedanya Emas Tua & Muda</h3>
+    <p>Emas tua memiliki kadar emas lebih tinggi dengan warna lebih pekat, sedangkan emas muda lebih ringan dan modern.</p>
+  </div>
+</div>
+
+  </div>
+</section><section id="kontak">
+  <div class="section-title">
+    <h2>Kontak & Lokasi 📞</h2>
+    <p>Kunjungi toko Aurora Jewel dan temukan koleksi favoritmu.</p>
+  </div>  <div class="contact-box">
+    <p><strong>📍 Alamat:</strong> Komplek Pasar Sumber Agung, Jalan Arah SMPN 1 Selat Penuguan, Banyuasin</p>
+    <p><strong>📱 WhatsApp:</strong> 0852-6655-0894</p>
+    <p><strong>🕗 Jam Buka:</strong> 08.00 – 22.00 WIB</p><div class="socials">
+  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+  <a href="#"><i class="fa-solid fa-bag-shopping"></i></a>
+  <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+</div>
+
+  </div>
+</section><footer>
+  © 2026 Aurora Jewel ✨ | Elegance in Every Sparkle 💎
+</footer><script>
+  const wishlists = document.querySelectorAll('.wishlist');
+
+  wishlists.forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+
+      if(item.classList.contains('active')){
+        item.innerHTML = '<i class="fa-solid fa-heart"></i>';
+        item.style.color = '#ff5f8f';
+      } else {
+        item.innerHTML = '<i class="fa-regular fa-heart"></i>';
+        item.style.color = '#d69ba4';
+      }
+    })
+  })
+</script></body>
+</html>
